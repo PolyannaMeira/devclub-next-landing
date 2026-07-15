@@ -1,10 +1,19 @@
-import { ReactLenis } from "@studio-freight/react-lenis";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import Lenis from "lenis";
 
 export function SmoothScroll({ children }: { children: ReactNode }) {
-  return (
-    <ReactLenis root options={{ lerp: 0.08, duration: 1.4, smoothWheel: true }}>
-      {children as any}
-    </ReactLenis>
-  );
+  useEffect(() => {
+    const lenis = new Lenis({ lerp: 0.08, duration: 1.4, smoothWheel: true });
+    let raf = 0;
+    const loop = (t: number) => {
+      lenis.raf(t);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => {
+      cancelAnimationFrame(raf);
+      lenis.destroy();
+    };
+  }, []);
+  return <>{children}</>;
 }
