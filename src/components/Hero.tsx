@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
+import { heroContent } from "@/content/landingContent";
 import { HeroScene } from "./HeroScene";
 
-const line1 = "O futuro não espera.";
-const line2 = "Ele programa.";
-
 export function Hero() {
+  const { eyebrow, titleLines, description, primaryCta, secondaryCta } = heroContent;
+
   return (
     <section className="relative h-screen w-full overflow-hidden">
       <div className="absolute inset-0">
@@ -21,13 +21,13 @@ export function Hero() {
           className="mb-8 flex items-center gap-2 rounded-full border border-border bg-card/40 px-4 py-1.5 text-xs uppercase tracking-[0.3em] text-muted-foreground backdrop-blur"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-neon animate-blink" />
-          Devclub // Next
+          {eyebrow}
         </motion.div>
 
         <h1 className="font-display text-5xl font-bold tracking-tight md:text-8xl">
-          <AnimatedLine text={line1} delay={0.4} />
+          <AnimatedLine text={titleLines[0]} delay={0.4} />
           <br />
-          <AnimatedLine text={line2} delay={1.2} className="text-gradient" />
+          <AnimatedLine text={titleLines[1]} delay={1.2} className="text-gradient" />
         </h1>
 
         <motion.p
@@ -36,7 +36,7 @@ export function Hero() {
           transition={{ delay: 2.2, duration: 1 }}
           className="mt-8 max-w-xl text-base text-muted-foreground md:text-lg"
         >
-          O lugar onde programadores viram referência.
+          {description}
         </motion.p>
 
         <motion.div
@@ -50,25 +50,17 @@ export function Hero() {
             className="group relative overflow-hidden rounded-full bg-primary px-8 py-3.5 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105"
             style={{ boxShadow: "var(--shadow-glow)" }}
           >
-            Explorar formações
+            {primaryCta}
           </a>
           <a
             href="#terminal"
             className="rounded-full border border-border px-8 py-3.5 text-sm font-semibold text-foreground/80 backdrop-blur hover:border-neon hover:text-foreground"
           >
-            &gt; iniciar carreira
+            &gt; {secondaryCta}
           </a>
         </motion.div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 3, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.4em] text-muted-foreground"
-      >
-        role dev — pressione scroll
-      </motion.div>
     </section>
   );
 }

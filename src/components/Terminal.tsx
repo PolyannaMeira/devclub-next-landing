@@ -1,48 +1,49 @@
 import { motion } from "framer-motion";
-import { useState, useEffect, useRef } from "react";
-import { SectionHeader } from "./Formations";
+import { useEffect, useRef, useState } from "react";
+import { terminalInitialLines, whatsappUrl } from "@/content/landingContent";
+import { SectionHeader } from "./SectionHeader";
 
 export function Terminal() {
   const [input, setInput] = useState("");
-  const [lines, setLines] = useState<{ type: "in" | "out"; text: string }[]>([
-    { type: "out", text: "devclub-next v1.0.0 — sistema pronto" },
-    { type: "out", text: "digite 'start' para iniciar sua carreira" },
-  ]);
+  const [lines, setLines] = useState(terminalInitialLines);
   const [unlocked, setUnlocked] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const t = setTimeout(() => inputRef.current?.focus(), 500);
-    return () => clearTimeout(t);
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 500);
+    return () => window.clearTimeout(timer);
   }, []);
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const cmd = input.trim().toLowerCase();
-    const next: typeof lines = [...lines, { type: "in", text: input }];
-    if (cmd === "start") {
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const command = input.trim().toLowerCase();
+    if (!command) return;
+    const next = [...lines, { type: "in" as const, text: input }];
+
+    if (command === "start") {
       next.push({ type: "out", text: "> conectando..." });
       next.push({ type: "out", text: "> autenticando devcluber..." });
       next.push({ type: "out", text: "> bem-vindo ao DevClub." });
       setUnlocked(true);
-    } else if (cmd === "help") {
+    } else if (command === "help") {
       next.push({ type: "out", text: "comandos: start, formations, help, clear" });
-    } else if (cmd === "clear") {
+    } else if (command === "clear") {
       setLines([]);
       setInput("");
       return;
-    } else if (cmd === "formations") {
+    } else if (command === "formations") {
       next.push({ type: "out", text: "IA, FullStack, MBA, Mentorias, Empregabilidade" });
-    } else if (cmd) {
-      next.push({ type: "out", text: `comando '${cmd}' não reconhecido — tente 'help'` });
+    } else if (command) {
+      next.push({ type: "out", text: `comando '${command}' não reconhecido — tente 'help'` });
     }
+
     setLines(next);
     setInput("");
   };
 
   return (
-    <section id="terminal" className="relative py-32 px-6">
-      <SectionHeader kicker="Terminal" title="Sua carreira em uma linha" description="Nada de botão comum." />
+    <section id="terminal" className="relative px-6 py-32">
+      <SectionHeader title="Sua carreira em uma linha" />
 
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -56,13 +57,14 @@ export function Terminal() {
           <div className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
           <div className="h-2.5 w-2.5 rounded-full bg-yellow-500/70" />
           <div className="h-2.5 w-2.5 rounded-full bg-green-500/70" />
-          <div className="ml-3 text-xs text-muted-foreground">~ / devclub / next</div>
+          <div className="ml-3 text-xs text-muted-foreground">~ / devclub</div>
         </div>
 
         <div className="min-h-[280px] p-4 text-neon" onClick={() => inputRef.current?.focus()}>
-          {lines.map((l, i) => (
-            <div key={i} className={l.type === "in" ? "text-foreground" : "text-neon/90"}>
-              {l.type === "in" ? "$ " : ""}{l.text}
+          {lines.map((line, index) => (
+            <div key={`${line.type}-${index}`} className={line.type === "in" ? "text-foreground" : "text-neon/90"}>
+              {line.type === "in" ? "$ " : ""}
+              {line.text}
             </div>
           ))}
           <form onSubmit={submit} className="mt-1 flex items-center">
@@ -70,7 +72,7 @@ export function Terminal() {
             <input
               ref={inputRef}
               value={input}
-              onChange={(e) => setInput(e.target.value)}
+              onChange={(event) => setInput(event.target.value)}
               className="flex-1 bg-transparent text-foreground outline-none"
               autoComplete="off"
               spellCheck={false}
@@ -82,8 +84,10 @@ export function Terminal() {
             <motion.a
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              href="#"
-              className="mt-6 inline-block rounded-md bg-primary px-6 py-3 text-primary-foreground"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-block rounded-md bg-primary px-6 py-3 text-primary-foreground transition-opacity hover:opacity-90"
             >
               → abrir matrícula
             </motion.a>

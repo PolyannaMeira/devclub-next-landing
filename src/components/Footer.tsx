@@ -6,10 +6,10 @@ export function Footer() {
           devclub // next — {new Date().getFullYear()}
         </div>
         <div className="flex gap-6 text-xs text-muted-foreground">
-          <a href="#" className="hover:text-neon">GitHub</a>
-          <a href="#" className="hover:text-neon">LinkedIn</a>
-          <a href="#" className="hover:text-neon">Discord</a>
-          <a href="#" className="hover:text-neon">Contato</a>
+          <a href="https://www.instagram.com/devclubescola?igsh=d2Vka3JqM3Q3bG5w" target="_blank" rel="noopener noreferrer" className="hover:text-neon">Instagram</a>
+          <a href="https://www.linkedin.com/school/dev-club-devs" target="_blank" rel="noopener noreferrer" className="hover:text-neon">LinkedIn</a>
+          <a href="https://www.youtube.com/@canaldevclub" target="_blank" rel="noopener noreferrer" className="hover:text-neon">YouTube</a>          
+          <a href="mailto:contato@devclub.com.br" className="hover:text-neon">Contato</a>
         </div>
       </div>
     </footer>
