@@ -28,9 +28,12 @@ export function Testimonials() {
             >
               <div className="font-mono text-xs text-neon">"</div>
               <p className="mt-2 text-sm text-foreground/90">{testimonial.quote}</p>
-              <div className="mt-6 border-t border-border pt-4">
-                <div className="font-semibold">{testimonial.name}</div>
-                <div className="text-xs text-muted-foreground">{testimonial.role}</div>
+              <div className="mt-6 flex items-center gap-3 border-t border-border pt-4">
+                <img src={testimonial.avatar} alt={testimonial.name} className="h-9 w-9 rounded-full object-cover" />
+                <div>
+                  <div className="font-semibold">{testimonial.name}</div>
+                  <div className="text-xs text-muted-foreground">{testimonial.role}</div>
+                </div>
               </div>
             </motion.button>
           ))}
@@ -56,9 +59,12 @@ export function Testimonials() {
             >
               <div className="text-5xl text-neon">"</div>
               <p className="mt-4 text-xl leading-relaxed">{selectedTestimonial.quote}</p>
-              <div className="mt-8">
-                <div className="font-semibold">{selectedTestimonial.name}</div>
-                <div className="text-sm text-muted-foreground">{selectedTestimonial.role}</div>
+              <div className="mt-8 flex items-center gap-4">
+                <img src={selectedTestimonial.avatar} alt={selectedTestimonial.name} className="h-12 w-12 rounded-full object-cover" />
+                <div>
+                  <div className="font-semibold">{selectedTestimonial.name}</div>
+                  <div className="text-sm text-muted-foreground">{selectedTestimonial.role}</div>
+                </div>
               </div>
             </motion.div>
           </motion.div>

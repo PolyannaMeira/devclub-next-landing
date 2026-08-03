@@ -29,12 +29,16 @@ export function Mentors() {
               <div className="absolute inset-x-0 top-0 h-px animate-[scan_2.5s_linear_infinite] bg-neon opacity-70" />
             </div>
             <div className="relative">
-              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-neon/60 bg-neon/10 text-2xl font-bold text-neon" style={{ boxShadow: "var(--shadow-glow)" }}>
-                {mentor.name
-                  .split(" ")
-                  .map((name) => name[0])
-                  .slice(0, 2)
-                  .join("")}
+              <div className="relative mx-auto h-20 w-20">
+                <img
+                  src={mentor.avatar}
+                  alt={mentor.name}
+                  className="h-20 w-20 rounded-full border-2 border-neon/60 object-cover"
+                  style={{ boxShadow: "var(--shadow-glow)" }}
+                />
+                <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-background bg-neon text-[8px] font-bold text-background">
+                  {mentor.area.slice(0, 2).toUpperCase()}
+                </span>
               </div>
               <div className="mt-4 text-center">
                 <div className="font-semibold">{mentor.name}</div>
@@ -64,12 +68,8 @@ export function Mentors() {
             >
               <div className="absolute inset-x-0 top-0 h-px animate-[scan_2s_linear_infinite] bg-neon" />
               <div className="flex items-center gap-4">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-neon bg-neon/10 text-xl font-bold text-neon">
-                  {selectedMentor.name
-                    .split(" ")
-                    .map((name) => name[0])
-                    .slice(0, 2)
-                    .join("")}
+                <div className="flex h-16 w-16 shrink-0 overflow-hidden rounded-full border border-neon">
+                  <img src={selectedMentor.avatar} alt={selectedMentor.name} className="h-full w-full object-cover" />
                 </div>
                 <div>
                   <div className="text-xl font-bold">{selectedMentor.name}</div>
@@ -86,8 +86,8 @@ export function Mentors() {
                   {selectedMentor.schedule}
                 </div>
               </div>
-              <button onClick={() => setOpen(null)} className="mt-6 w-full rounded-lg bg-primary py-3 text-sm font-semibold text-primary-foreground">
-                Agendar sessão
+              <button type="button" onClick={() => setOpen(null)} className="mt-6 w-full rounded-lg bg-primary py-3 text-sm font-semibold text-primary-foreground">
+                Enviar mensagem
               </button>
             </motion.div>
           </motion.div>

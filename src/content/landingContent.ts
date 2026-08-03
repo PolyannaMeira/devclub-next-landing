@@ -11,6 +11,7 @@ export type Mentor = {
   area: string;
   spec: string;
   schedule: string;
+  avatar: string;
 };
 
 export type TimelineItem = {
@@ -23,6 +24,7 @@ export type Testimonial = {
   name: string;
   role: string;
   quote: string;
+  avatar: string;
 };
 
 export type TerminalLine = {
@@ -78,12 +80,12 @@ export const formationCards: FormationCard[] = [
 ];
 
 export const mentors: Mentor[] = [
-  { name: "Rafa Ballerini", area: "FullStack", spec: "React, Node, Arquitetura", schedule: "Ter/Qui — 20h" },
-  { name: "Ana Souza", area: "IA", spec: "LangChain, RAG, Agentes", schedule: "Seg/Qua — 19h" },
-  { name: "Diego Lima", area: "Carreira", spec: "Entrevistas, LinkedIn", schedule: "Sex — 18h" },
-  { name: "Marina Alves", area: "Backend", spec: "Node, DDD, Microserviços", schedule: "Ter — 21h" },
-  { name: "João Pedro", area: "DevOps", spec: "AWS, Docker, K8s", schedule: "Qua — 20h" },
-  { name: "Clara Nunes", area: "Frontend", spec: "React, Performance, DX", schedule: "Qui — 19h" },
+  { name: "Rafa Ballerini", area: "FullStack",  spec: "React, Node, Arquitetura",    schedule: "Ter/Qui — 20h", avatar: "https://i.pravatar.cc/150?img=12" },
+  { name: "Ana Souza",      area: "IA",         spec: "LangChain, RAG, Agentes",     schedule: "Seg/Qua — 19h", avatar: "https://i.pravatar.cc/150?img=47" },
+  { name: "Diego Lima",     area: "Carreira",   spec: "Entrevistas, LinkedIn",       schedule: "Sex — 18h",     avatar: "https://i.pravatar.cc/150?img=33" },
+  { name: "Marina Alves",   area: "Backend",    spec: "Node, DDD, Microserviços",   schedule: "Ter — 21h",     avatar: "https://i.pravatar.cc/150?img=56" },
+  { name: "João Pedro",     area: "DevOps",     spec: "AWS, Docker, K8s",           schedule: "Qua — 20h",     avatar: "https://i.pravatar.cc/150?img=8"  },
+  { name: "Clara Nunes",    area: "Frontend",   spec: "React, Performance, DX",     schedule: "Qui — 19h",     avatar: "https://i.pravatar.cc/150?img=44" },
 ];
 
 export const stats = [
@@ -123,12 +125,12 @@ export const timelineMilestones: TimelineItem[] = [
 ];
 
 export const testimonials: Testimonial[] = [
-  { name: "Lucas M.", role: "Dev @ Nubank", quote: "Saí do zero e fui contratado em 8 meses. A estrutura é absurda." },
-  { name: "Bia R.", role: "Eng IA @ iFood", quote: "A trilha de IA me deu contexto real de agentes em produção." },
-  { name: "Pedro C.", role: "FullStack @ Stone", quote: "Mentoria 1:1 mudou meu jogo de entrevistas técnicas." },
-  { name: "Camila F.", role: "Frontend @ Loft", quote: "Comunidade é o diferencial. Tem sempre alguém para ajudar." },
-  { name: "Rafael T.", role: "DevOps @ PicPay", quote: "MBA Dev me preparou para o próximo salto de carreira." },
-  { name: "Julia S.", role: "Backend @ C6", quote: "Do primeiro commit à contratação, sem enrolação." },
+  { name: "Lucas M.",  role: "Dev @ Nubank",       quote: "Saí do zero e fui contratado em 8 meses. A estrutura é absurda.",          avatar: "https://i.pravatar.cc/150?img=11" },
+  { name: "Bia R.",    role: "Eng IA @ iFood",     quote: "A trilha de IA me deu contexto real de agentes em produção.",              avatar: "https://i.pravatar.cc/150?img=25" },
+  { name: "Pedro C.", role: "FullStack @ Stone",   quote: "Mentoria 1:1 mudou meu jogo de entrevistas técnicas.",                    avatar: "https://i.pravatar.cc/150?img=15" },
+  { name: "Camila F.", role: "Frontend @ Loft",    quote: "Comunidade é o diferencial. Tem sempre alguém para ajudar.",             avatar: "https://i.pravatar.cc/150?img=38" },
+  { name: "Rafael T.", role: "DevOps @ PicPay",    quote: "MBA Dev me preparou para o próximo salto de carreira.",                  avatar: "https://i.pravatar.cc/150?img=18" },
+  { name: "Julia S.",  role: "Backend @ C6",       quote: "Do primeiro commit à contratação, sem enrolação.",                       avatar: "https://i.pravatar.cc/150?img=49" },
 ];
 
 export const terminalInitialLines: TerminalLine[] = [
